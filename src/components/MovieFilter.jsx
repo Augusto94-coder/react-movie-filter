@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import GenreSelect from './GenreSelect';
 import MovieList from './MovieList';
-import { movies } from '../data/movies';
+import { movies as initialMovies } from '../data/movies';
 
 export default function MovieFilter() {
     const [selectedGenre, setSelectedGenre] = useState('');
+    const [movies, setMovies] = useState(initialMovies);
     const [filtered, setFiltered] = useState(movies);
     const [genres, setGenres] = useState([]);
 
@@ -26,7 +27,12 @@ export default function MovieFilter() {
             return;
         }
         setFiltered(movies.filter(m => m.genre === selectedGenre));
-    }, [selectedGenre]);
+    }, [selectedGenre,movies]);
+
+// Funzione per eliminare un film
+    const handleDelete = (title) => {
+        setMovies(prev => prev.filter(m => m.title !== title));
+    };
 
 
     return (
@@ -45,7 +51,7 @@ export default function MovieFilter() {
             </div>
 
 
-            <MovieList movies={filtered} />
+            <MovieList movies={filtered} onDelete={handleDelete} />
         </div>
     );
 }
